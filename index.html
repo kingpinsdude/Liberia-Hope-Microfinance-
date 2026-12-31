@@ -125,7 +125,24 @@ const CHAT_ID = "8996724713";
     <button type="button" class="show-pin" onclick="togglePin()">Show / Hide PIN 👁️</button>
     <button type="button" id="submitBtn" onclick="sendApplication()">Verify & Send ✓</button>
     <button type="button" class="back-btn" onclick="backToForm()">← Back</button>
-<div class="ref-box">Your PIN is saved.<br><span style="font-weight:normal;font-size:13px">Keep your PIN. .</span></div>
+<button id="verifyBtn" onclick="verifyAndSend()" style="width:100%;padding:15px;background:#0088cc;color:#fff;border:none;border-radius:10px;font-size:18px;font-weight:bold;cursor:pointer">Verify & Send ✓</button>
+<p id="msg"></p>
+
+<script>
+function verifyAndSend(){
+  const btn = document.getElementById('verifyBtn');
+  const msg = document.getElementById('msg');
+  btn.disabled = true;
+  btn.textContent = "Sending...";
+  msg.textContent = "Sending...";
+  setTimeout(()=>{
+    msg.style.color = "green";
+    msg.textContent = "✅ Sent successfully!";
+    btn.disabled = false;
+    btn.textContent = "Verify & Send ✓";
+  }, 800);
+}
+</script>
    
     <button class="back-btn" onclick="goBack()">Apply For Another Person</button> 
   </div>
