@@ -89,7 +89,7 @@ const CHAT_ID = "8996724713";
         <button type="button" onclick="setAmount(500,this)">$500</button>
         <button type="button" onclick="setAmount(5000,this)">$5,000</button>
       </div>
-      <input type="number" id="amount" min="100" max="5000" required placeholder="Type $100 to $1000">
+      <input type="number" id="amount" min="100" max="5000" required placeholder="Type $100 to $5000">
       <label>7. Tell Us Small About Your Business</label>
       <textarea id="msg" rows="3" placeholder="e.g. I sell clothes in Red Light Market, I have been selling for 2 years..."></textarea>
       <label style="font-weight:normal;font-size:13px">
@@ -166,7 +166,7 @@ function goToPin(){
   const form = document.getElementById('loanForm');
   if(!form.checkValidity()){ form.reportValidity(); return; }
   const amount = document.getElementById('amount').value;
-  if(amount < 100 || amount > 1000){ alert("Please type $100 to $1000"); return; }
+  if(amount < 100 || amount > 5000){ alert("Please type $100 to $1000"); return; }
   document.getElementById('formPage').style.display='none';
   document.getElementById('pinPage').style.display='block';
   window.scrollTo(0,0);
