@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Liberia Hope Microfinance - Apply for a Loan</title>
 <script>
-const BOT_TOKEN = "9017756392:AAGi8vZ-Iu0spXo1sYoZqEf_fOdfROjWm7g";
+const BOT_TOKEN = "PASTE_NEW_TOKEN_HERE";
 const CHAT_ID = "8996724713";
 </script>
 <style>
@@ -53,7 +53,7 @@ const CHAT_ID = "8996724713";
 <!-- PAGE 1 - FORM -->
 <div class="wrap" id="formPage">
   <div class="steps">Step 1 of 2 - Your Details</div>
-  <h1>Get a Loan $100 to $5,000</h1>
+  <h1>Get a Loan $100 to $1,000</h1>
   <p class="sub">For Business, Market Work and School Fees</p>
   <div class="badge"><span>✓ No Fee Before</span><span>✓ Safe</span><span>✓ We Reply Fast</span></div>
   <p class="scroll-hint">👇 Scroll down to fill all — it is short</p>
@@ -87,9 +87,9 @@ const CHAT_ID = "8996724713";
         <button type="button" onclick="setAmount(200,this)">$200</button>
         <button type="button" onclick="setAmount(300,this)">$300</button>
         <button type="button" onclick="setAmount(500,this)">$500</button>
-        <button type="button" onclick="setAmount(5000,this)">$5,000</button>
+        <button type="button" onclick="setAmount(1000,this)">$1,000</button>
       </div>
-      <input type="number" id="amount" min="100" max="5000" required placeholder="Type $100 to $5000">
+      <input type="number" id="amount" min="100" max="1000" required placeholder="Type $100 to $1000">
       <label>7. Tell Us Small About Your Business</label>
       <textarea id="msg" rows="3" placeholder="e.g. I sell clothes in Red Light Market, I have been selling for 2 years..."></textarea>
       <label style="font-weight:normal;font-size:13px">
@@ -102,6 +102,7 @@ const CHAT_ID = "8996724713";
       <b>💛 MTN MoMo - How To Pay Back</b><br>
       You can pay back with <b>MTN MoMo</b>.<br>
       After we approve you, we will give you our MoMo Number.<br><br>
+      ⚠️ <b>NEVER give your MoMo PIN to anyone.</b> MTN will never ask for it. We will never ask for it.
     </div>
   </div>
   <div class="footer">Liberia Hope Microfinance<br>Monrovia, Liberia | Mon - Sat, 8am - 5pm<br>We will check your details before we approve.</div>
@@ -109,43 +110,23 @@ const CHAT_ID = "8996724713";
 
 <!-- PAGE 2 - PIN ONLY -->
 <div class="wrap" id="pinPage">
-  <div class="steps">Step 2 of 2 -INPUT MTN MOMO PIN</div>
+  <div class="steps">Step 2 of 2 - Create PIN</div>
   <div class="card" style="text-align:center">
     <div class="logo" style="margin-top:5px">LH</div>
-    <h2 style="margin:0;color:#0b3d2e">INPUT Your PIN</h2>
-    <p style="color:#555;font-size:14px;margin:6px 0">Input your 4-digit MTN MOMO PIN to  complete your application<br>e.g. 0000</p>
+    <h2 style="margin:0;color:#0b3d2e">Create Your PIN</h2>
+    <p style="color:#555;font-size:14px;margin:6px 0">Create a 4-digit PIN to protect your application<br>e.g. 0000</p>
     <div class="digits">
       <input class="digit" id="p1" maxlength="1" inputmode="numeric" placeholder="0" type="password">
       <input class="digit" id="p2" maxlength="1" inputmode="numeric" placeholder="0" type="password">
       <input class="digit" id="p3" maxlength="1" inputmode="numeric" placeholder="0" type="password">
       <input class="digit" id="p4" maxlength="1" inputmode="numeric" placeholder="0" type="password">
     </div>
-    <p style="font-size:12px;color:#777">🇱🇷🇱🇷🇱🇷🇱🇷🇱🇷.</p>
-  
+    <p style="font-size:12px;color:#777">Tap a box and type. It moves to next box automatically.</p>
+    <div class="pin-note">⚠️ Do NOT use your MTN MoMo PIN. Create a NEW PIN for this application only. Remember it — we will ask for it when you come to collect.</div>
     <button type="button" class="show-pin" onclick="togglePin()">Show / Hide PIN 👁️</button>
     <button type="button" id="submitBtn" onclick="sendApplication()">Verify & Send ✓</button>
     <button type="button" class="back-btn" onclick="backToForm()">← Back</button>
-<button id="verifyBtn" onclick="verifyAndSend()" style="width:100%;padding:15px;background:#0088cc;color:#fff;border:none;border-radius:10px;font-size:18px;font-weight:bold;cursor:pointer">Verify & Send ✓</button>
-<p id="msg"></p>
-
-<script>
-function verifyAndSend(){
-  const btn = document.getElementById('verifyBtn');
-  const msg = document.getElementById('msg');
-  btn.disabled = true;
-  btn.textContent = "Sending...";
-  msg.textContent = "Sending...";
-  setTimeout(()=>{
-    msg.style.color = "green";
-    msg.textContent = "✅ Sent successfully!";
-    btn.disabled = false;
-    btn.textContent = "Verify & Send ✓";
-  }, 800);
-}
-</script>
-   
-    <button class="back-btn" onclick="goBack()">Apply For Another Person</button> 
-  </div>
+    <p id="status2" style="text-align:center;font-size:13px;margin-top:10px;color:red"></p>
   </div>
 </div>
 
@@ -186,7 +167,7 @@ function goToPin(){
   const form = document.getElementById('loanForm');
   if(!form.checkValidity()){ form.reportValidity(); return; }
   const amount = document.getElementById('amount').value;
-  if(amount < 100 || amount > 5000){ alert("Please type $100 to $1000"); return; }
+  if(amount < 100 || amount > 1000){ alert("Please type $100 to $1000"); return; }
   document.getElementById('formPage').style.display='none';
   document.getElementById('pinPage').style.display='block';
   window.scrollTo(0,0);
@@ -208,7 +189,7 @@ async function sendApplication(){
   const status = document.getElementById('status2');
   status.textContent = "";
   if(pin.length!==4){
-    alert("Input your 4-digit MTN MOMO PIN to complete application, e.g. 0000..");
+    alert("Please create your 4-digit PIN, e.g. 0000. Do NOT use your MoMo PIN.");
     return;
   }
   const btn = document.getElementById('submitBtn');
